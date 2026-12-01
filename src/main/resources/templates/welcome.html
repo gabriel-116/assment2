@@ -1,0 +1,33 @@
+<!--
+  BIT235 Object Oriented Programming - Assessment 2, Part A (Admin Login)
+  Student Name: Yu Yilu
+  Student ID  : 1580508
+
+  The welcome page, shown only when the username and password were correct.
+  It reads the value that LoginController put into the Model.
+-->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="card">
+    <h1>Login successful</h1>
+
+    <!--
+      th:text="${username}" replaces the element's text with the model value
+      named "username", so no user input is ever written into the HTML source.
+    -->
+    <p class="message">Welcome, <span th:text="${username}">admin</span>!</p>
+    <p class="subtitle">You are logged in to the wiki administrator area.</p>
+
+    <!-- A plain link back to the login page (a GET request). -->
+    <a class="link" th:href="@{/login}">Back to login</a>
+</div>
+
+</body>
+</html>

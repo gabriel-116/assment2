@@ -1,0 +1,43 @@
+<!--
+  BIT235 Object Oriented Programming - Assessment 2, Part A (Admin Login)
+  Student Name: Yu Yilu
+  Student ID  : 1580508
+
+  The login page (the "V" in MVC). It only displays the form; the checking is
+  done by LoginController and LoginService.
+-->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Wiki Admin Login</title>
+    <!-- Loads the shared stylesheet from src/main/resources/static/css/ -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="card">
+    <h1>Wiki Admin Login</h1>
+    <p class="subtitle">Please enter your administrator details.</p>
+
+    <!--
+      th:action="@{/login}" builds the URL "/login" (context path aware) and
+      method="post" sends the data in the request body, which matches the
+      @PostMapping in LoginController.
+    -->
+    <form th:action="@{/login}" method="post">
+
+        <!-- The name attribute is what @RequestParam("username") looks for. -->
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+
+        <!-- type="password" hides the characters as they are typed. -->
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Log in</button>
+    </form>
+</div>
+
+</body>
+</html>

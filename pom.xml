@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  BIT235 Object Oriented Programming - Assessment 2, Part A (Admin Login)
+  Student Name: Yu Yilu
+  Student ID  : 1580508
+
+  This file describes the project to Maven: what it is built with (parent),
+  what libraries it needs (dependencies) and how it is packaged (plugins).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Inherit dependency versions and plugin settings from Spring Boot -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.2</version>
+        <relativePath/>
+    </parent>
+
+    <!-- Coordinates that identify this project -->
+    <groupId>com.bit235</groupId>
+    <artifactId>wiki-admin-login</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>BIT235 Assessment 2 Part A - Admin Login</name>
+
+    <properties>
+        <!-- Java version used to compile the code -->
+        <java.version>17</java.version>
+    </properties>
+
+    <dependencies>
+        <!-- Spring MVC (@Controller, @GetMapping, @PostMapping) + embedded Tomcat web server -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <!-- Thymeleaf template engine, used to render the HTML pages -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Lets us run the app with "mvn spring-boot:run" and build a runnable jar -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

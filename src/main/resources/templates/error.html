@@ -1,0 +1,34 @@
+<!--
+  BIT235 Object Oriented Programming - Assessment 2, Part A (Admin Login)
+  Student Name: Yu Yilu
+  Student ID  : 1580508
+
+  The error page, shown when the submitted details do not match the hard coded
+  account. The message comes from LoginController through the Model.
+-->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login failed</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="card error">
+    <h1>Login failed</h1>
+
+    <!--
+      ${errorMessage} ?: '...' shows the model message when it exists and falls
+      back to a default text otherwise (for example if Spring itself renders
+      this page for an unrelated error).
+    -->
+    <p class="message" th:text="${errorMessage} ?: 'Invalid username or password. Please try again.'">
+        Invalid username or password. Please try again.
+    </p>
+
+    <a class="link" th:href="@{/login}">Try again</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Build output produced by Maven - not part of the source code
+target/
+
+# IDE settings (IntelliJ / Eclipse / VS Code)
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Temporary Word/WPS lock files
+~$*
