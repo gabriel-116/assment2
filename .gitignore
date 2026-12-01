@@ -15,3 +15,6 @@ Thumbs.db
 
 # Temporary Word/WPS lock files
 ~$*
+
+# draw.io temporary files
+.*.dtmp
